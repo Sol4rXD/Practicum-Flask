@@ -1,6 +1,8 @@
 from flask import Flask, render_template
 from datetime import datetime
 from flask import request
+from flask import redirect
+from flask import url_for
 
 app = Flask(__name__)
 
@@ -49,6 +51,6 @@ def create_news_item():
     item = new_news_item(request.form['title'],
                          request.form['body'])
     news_items[item['id']] = item
-    return ''
+    return redirect(url_for('index'))
 
 
